@@ -319,53 +319,7 @@
         { "domain": "animefreak.tv", "tier": 5, "max_quality": "720p", "customization": "none", "id_system": "mal", "url": "https://animefreak.tv/embed/^id^/^e^", "supported_parameters": [] }
       ],
       "unverified": [
-        { "domain": "zokoanime.video", "id_system": "unverified", "url": null, "status": "unverified", "notes": "Sub, Dub, Multi Audio." },
-        { "domain": "anisrc.ru", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "embed.animetvplus.site", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "vidhawk.buzz", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "player.vidplus.to", "id_system": "anilist", "url": "https://player.vidplus.to/embed/anime/^id^/^e^", "status": "unverified" },
-        { "domain": "miruro", "id_system": "unverified", "url": null, "status": "unverified", "notes": "raw/sub/dub." },
-        { "domain": "anidream", "id_system": "anilist", "url": null, "status": "unverified" },
-        { "domain": "weebcentral", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "animepahe.pw", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "aniyan.to", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "reanime.cz", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "miruro.to", "id_system": "unverified", "url": null, "status": "unverified" },
-        { "domain": "anipm.pk", "id_system": "unverified", "url": null, "status": "unverified" }
-      ]
-    },
-    "manga": {
-      "noads": [
-        { "domain": "anigato.lol", "tier": 1, "max_quality": "n/a", "customization": "high", "id_system": "anilist", "url": "https://anigato.lol/embed/manga/^id^", "supported_parameters": ["accent", "watermark"], "status": "unverified", "notes": "Scrollable reader; optional chapter token." },
-        { "domain": "1337embed.wtf", "tier": 1, "max_quality": "n/a", "customization": "high", "id_system": "anilist", "url": "https://1337embed.wtf/embed/manga/^id^", "supported_parameters": ["accent", "watermark"], "status": "unverified" }
-      ],
-      "ads": [],
-      "unverified": []
-    },
-    "platforms_and_aggregators": {
-      "unverified": [
-        { "name": "Reelix", "type": "streaming_site", "status": "unverified", "notes": "Playback via vidcore; reported zero ads." },
-        { "name": "KFlix", "type": "streaming_site", "status": "unverified" },
-        { "name": "Nexa", "type": "streaming_ddl", "status": "unverified" },
-        { "name": "Screenopps", "type": "streaming_site", "status": "unverified" },
-        { "name": "FrameXTV", "type": "streaming_embed", "status": "unverified", "notes": "Reported ad-free." },
-        { "domain": "movysx", "type": "provider", "status": "unverified" },
-        { "domain": "moviebox", "type": "provider", "status": "unverified" },
-        { "domain": "pengu", "type": "provider", "status": "unverified" },
-        { "domain": "cinecat", "type": "provider", "status": "unverified" },
-        { "domain": "cinejoy", "type": "provider", "status": "unverified" },
-        { "domain": "cno", "type": "provider", "status": "unverified" },
-        { "domain": "vidora", "type": "provider", "status": "unverified" },
-        { "domain": "vumeto", "type": "provider", "status": "unverified" },
-        { "domain": "bingr", "type": "provider", "status": "unverified" },
-        { "domain": "famelack", "type": "provider", "status": "unverified" },
-        { "domain": "a11", "type": "provider", "status": "unverified" },
-        { "domain": "vyla", "type": "provider", "status": "unverified" },
-        { "domain": "atsu", "type": "provider", "status": "unverified" },
-        { "domain": "way2movies", "type": "provider", "status": "unverified" },
-        { "name": "tmdb-embed-providers", "type": "registry_helper", "status": "unverified" },
-        { "name": "aetherly-embed-guard", "type": "proxy_guard", "status": "unverified" },
-        { "name": "aetherly-stream-proxy", "type": "proxy", "status": "unverified" }
+        { "domain": "zokoanime.video", "id_system": "unverified", "url": null, "status": "unverified", "notes": "Sub, Dub, Multi" }
       ]
     }
   }
