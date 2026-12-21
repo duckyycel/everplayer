@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "name": "everplayer",
+    "version": 1,
+    "placeholders": {
+      "^id^": "Core target system ID (TMDB/IMDB/MAL/AniList).",
+      "^s^": "Season integer payload value.",
+      "^e^": "Episode or tracking count context integer value."
+    },
+    "query_join": "merge",
+    "query_definitions": {
+      "autoplay": { "values": [1, "true"], "description": "Forces direct video instantiation bypass." },
+      "theme": { "values": ["HEX", "string_name"], "description": "Color system modifications override." },
+      "poster": { "values": ["1", "true", "URL"], "description": "Toggles or sets splash image displays." },
+      "sub": { "values": [1, "true"], "description": "Forces subtitle rendering engine activation." },
+      "chromecast": { "values": ["true", "false"], "description": "Toggles Google Cast hardware capabilities integration." },
+      "pip": { "values": ["true", "false"], "description": "Enables Picture-In-Picture presentation modes." },
+      "logo": { "values": ["true", "false"], "description": "Toggles structural brand watermarks visibility." }
+    },
+    "metadata_apis": [
+      { "name": "TMDB", "url": "https://api.themoviedb.org/3/movie/550?api_key={key}", "features": ["Movies", "TV", "Images", "Free Key"], "status": "Up" },
+      { "name": "TVmaze", "url": "https://api.tvmaze.com/singlesearch/shows?q=severance", "features": ["TV", "Schedules", "No Key"], "status": "Up" },
+      { "name": "OMDb", "url": "https://www.omdbapi.com/?i=tt0137523&apikey={key}", "features": ["Movies", "TV", "IMDb IDs", "Free Key"], "status": "Up" }
+    ]
+  },
+  "translation": {
+    "standard_aggregators_fallback": {
+      "autoplay": { "key": "autoplay", "true_value": "1" }
+    },
+    "player.videasy.net": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" },
+      "muted": { "key": "muted", "true_value": "1" },
+      "auto_next": { "key": "next_ep", "true_value": "1" }
+    },
+    "vidfast.pro": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "color", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" },
+      "quality": { "key": "quality", "format": "resolution_string" },
+      "auto_next": { "key": "next", "true_value": "1" }
+    },
+    "vidsrc-embed.ru": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "color", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" },
+      "auto_next": { "key": "next", "true_value": "1" }
+    },
+    "player.cinezo.live": {
+      "autoplay": { "key": "autoplay", "true_value": "true", "false_value": "false" },
+      "poster": { "key": "poster", "true_value": "true", "false_value": "false" },
+      "chromecast": { "key": "chromecast", "true_value": "true", "false_value": "false" },
+      "server_selector": { "key": "servericon", "true_value": "true", "false_value": "false" },
+      "settings_panel": { "key": "setting", "true_value": "true", "false_value": "false" },
+      "pip_mode": { "key": "pip", "true_value": "true", "false_value": "false" },
+      "theme": { "key": "primarycolor", "format": "hex_no_hash" },
+      "background_color": { "key": "secondarycolor", "format": "hex_no_hash" },
+      "icon_color": { "key": "iconcolor", "format": "hex_no_hash" },
+      "font_family": { "key": "font", "format": "string_name" },
+      "font_color": { "key": "fontcolor", "format": "hex_no_hash" },
+      "font_size": { "key": "fontsize", "format": "integer_px" },
+      "font_opacity": { "key": "opacity", "format": "float_string" },
+      "branding_logo": { "key": "logourl", "format": "url_encoded" },
+      "force_server": { "key": "server", "format": "string_name" },
+      "audio_dub": { "key": "dub", "true_value": "true", "false_value": "false" }
+    },
+    "anyembed.com": {
+      "theme": { "key": "theme", "format": "string_name" },
+      "branding_logo": { "key": "logo", "true_value": "true", "false_value": "false" },
+      "force_provider": { "key": "provider", "format": "string_name" }
+    },
+    "vidking.net": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" }
+    },
+    "cinemaos.tech": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" },
+      "quality": { "key": "quality", "format": "resolution_string" }
+    },
+    "primesrc.me": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" }
+    },
+    "vaplayer.ru": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "color", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" },
+      "quality": { "key": "quality", "format": "resolution_string" }
+    },
+    "1embed.cc": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "sub_lang": { "key": "sub_lang", "format": "iso_639_1" }
+    },
+    "player.vidzee.wtf": { "autoplay": { "key": "autoplay", "true_value": "1" } },
+    "111movies.net": { "autoplay": { "key": "autoplay", "true_value": "1" } },
+    "vidup.to": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" }
+    },
+    "megaplay.buzz": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "audio_dub": { "key": "dub", "true_value": "1", "false_value": "0" },
+      "quality": { "key": "quality", "format": "resolution_string" },
+      "skip_intro": { "key": "skip_intro", "true_value": "1" }
+    },
+    "animez.to": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "color", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "audio_dub": { "key": "dub", "true_value": "1", "false_value": "0" },
+      "quality": { "key": "quality", "format": "resolution_string" }
+    },
+    "aniwave.to": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "theme": { "key": "theme", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "audio_dub": { "key": "dub", "true_value": "1", "false_value": "0" },
+      "quality": { "key": "quality", "format": "resolution_string" },
+      "skip_intro": { "key": "skip", "true_value": "1" }
+    },
+    "animetv.to": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "poster": { "key": "poster", "format": "url_encoded" },
+      "subtitles": { "key": "sub", "true_value": "1" },
+      "audio_dub": { "key": "dub", "true_value": "1", "false_value": "0" },
+      "quality": { "key": "quality", "format": "resolution_string" }
+    },
+    "animepahe.com": {
+      "autoplay": { "key": "autoplay", "true_value": "1" },
+      "subtitles": { "key": "sub", "true_value": "1" }
+    },
+    "anigato.lol": {
+      "audio_dub": { "key": "audio", "true_value": "dub", "false_value": "sub", "alias": "mode" },
+      "auto_next": { "key": "next", "true_value": "1", "false_value": "0" },
+      "theme": { "key": "accent", "format": "hex_no_hash" },
+      "branding_logo": { "key": "watermark", "format": "string_name", "alias": "wm" },
+      "start_time": { "key": "t", "format": "integer_seconds", "alias": "start" }
+    },
+    "1337embed.wtf": {
+      "audio_dub": { "key": "audio", "true_value": "dub", "false_value": "sub", "alias": "mode" },
+      "auto_next": { "key": "next", "true_value": "1", "false_value": "0" },
+      "theme": { "key": "accent", "format": "hex_no_hash" },
+      "branding_logo": { "key": "watermark", "format": "string_name", "alias": "wm" },
+      "start_time": { "key": "t", "format": "integer_seconds", "alias": "start" }
+    },
+    "player.vidplus.to": {
+      "theme": { "key": "primarycolor", "format": "hex_no_hash" },
+      "background_color": { "key": "secondarycolor", "format": "hex_no_hash" },
+      "poster": { "key": "poster", "true_value": "1" },
+      "audio_dub": { "key": "dub", "true_value": "1", "false_value": "0" }
+    }
+  },
+  "catalog": {
+    "movies": {
+      "noads": [
+        { "domain": "vidsrc-embed.ru", "tier": 1, "max_quality": "4K", "customization": "high", "id_system": "tmdb", "url": "https://vidsrc-embed.ru/embed/movie?tmdb=^id^", "supported_parameters": ["autoplay", "color", "poster", "sub", "sub_lang", "next"] },
+        { "domain": "player.cinezo.live", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "tmdb", "url": "https://player.cinezo.live/embed/movie/^id^", "supported_parameters": ["autoplay", "poster", "chromecast", "servericon", "setting", "pip", "primarycolor", "secondarycolor", "iconcolor", "font", "fontcolor", "fontsize", "opacity", "logourl", "server"] },
+        { "domain": "anyembed.com", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://anyembed.com/embed/tmdb-movie-^id^", "supported_parameters": ["theme", "logo", "provider"] },
+        { "domain": "vidking.net", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://www.vidking.net/embed/movie/^id^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang"] },
+        { "domain": "cinemaos.tech", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://cinemaos.tech/player/^id^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang", "quality"] },
+        { "domain": "primesrc.me", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://primesrc.me/embed/movie?tmdb=^id^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang"] },
+        { "domain": "vaplayer.ru", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://vaplayer.ru/embed/movie/^id^", "supported_parameters": ["autoplay", "color", "poster", "sub", "sub_lang", "quality"] },
+        { "domain": "1embed.cc", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://1embed.cc/embed/movie/^id^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang"] },
+        { "domain": "player.vidzee.wtf", "tier": 2, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://player.vidzee.wtf/embed/movie/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "vidsrc.me", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidsrc.me/embed/movie?tmdb=^id^", "supported_parameters": ["autoplay", "sub"] },
+        { "domain": "vidsrc.to", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidsrc.to/embed/movie/^id^", "supported_parameters": ["autoplay", "sub"] },
+        { "domain": "vidapi.xyz", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidapi.xyz/embed/movie?tmdb=^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "vidlink.pro", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidlink.pro/movie/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "vidup.to", "tier": 3, "max_quality": "720p", "customization": "low", "id_system": "tmdb", "url": "https://vidup.to/movie/^id^", "supported_parameters": ["autoplay", "poster", "sub"] },
+        { "domain": "anigato.lol", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "tmdb", "url": "https://anigato.lol/embed/movie/^id^", "supported_parameters": ["accent", "watermark", "t"], "status": "unverified", "notes": "Supports postMessage time sync (source: 'anigato-embed', type: 'time' every 5s)." },
+        { "domain": "1337embed.wtf", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "tmdb", "url": "https://1337embed.wtf/embed/movie/^id^", "supported_parameters": ["accent", "watermark", "t"], "status": "unverified", "notes": "Claims no ads/popups; anigato-embed message contract." }
+      ],
+      "ads": [
+        { "domain": "111movies.net", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://111movies.net/movie/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "multiembed.mov", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://multiembed.mov/?video_id=^id^&tmdb=1", "supported_parameters": ["autoplay"] },
+        { "domain": "superembed.stream", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://superembed.stream/movie/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "2embed.cc", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://2embed.cc/embed/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "autoembed.to", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://autoembed.to/movie/tmdb/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "whvx.net", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://whvx.net/movie/^id^", "supported_parameters": ["autoplay"] },
+        { "domain": "warezcdn.link", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://warezcdn.link/embed/movie/^id^", "supported_parameters": ["autoplay"] }
+      ],
+      "unverified": [
+        { "domain": "vidy.st", "id_system": "tmdb", "max_quality": "4K", "url": "https://vidy.st/movie/^id^", "status": "unverified" },
+        { "domain": "play4u.org", "id_system": "unverified", "max_quality": "4K", "url": null, "status": "unverified" },
+        { "domain": "vidfast.vc", "id_system": "tmdb", "url": "https://vidfast.vc/movie/^id^", "status": "unverified" },
+        { "domain": "vidsrc.cc", "id_system": "tmdb_or_imdb", "url": "https://vidsrc.cc/v2/embed/movie/^id^", "status": "unverified" },
+        { "domain": "vixsrc.to", "id_system": "tmdb", "url": "https://vixsrc.to/movie/^id^", "status": "unverified" },
+        { "domain": "vidsrc.sh", "id_system": "unverified", "url": null, "status": "unverified", "notes": "Multi-mirror." },
+        { "domain": "vidly.pro", "id_system": "tmdb", "max_quality": "4K", "url": "https://vidly.pro/movie/^id^", "status": "unverified" },
+        { "domain": "viduki.net", "id_system": "unverified", "max_quality": "4K", "url": null, "status": "unverified", "notes": "AI Upscaled." },
+        { "domain": "player.anthra.to", "id_system": "tmdb", "url": "https://player.anthra.to/movie/^id^", "status": "unverified" },
+        { "domain": "embed.atlantic.st", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "cinesrc.st", "id_system": "unverified", "max_quality": "4K", "url": null, "status": "unverified" },
+        { "domain": "nontongo.win", "id_system": "imdb", "url": "https://www.nontongo.win/embed/movie/^id^", "status": "unverified" },
+        { "domain": "web.nxsha.app", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "stellar.rip", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "embed.streamflix.one", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "tryembed.us.cc", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "velarium.cc", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "vidbolt.xyz", "id_system": "tmdb", "url": "https://vidbolt.xyz/movie/^id^", "status": "unverified", "notes": "Mirror: vidbolt.pro." },
+        { "domain": "vidbolt.pro", "id_system": "tmdb", "url": "https://vidbolt.pro/movie/^id^", "status": "unverified", "notes": "Listed alongside vidbolt.xyz." },
+        { "domain": "player.vidcine.net", "id_system": "tmdb", "url": "https://player.vidcine.net/embed/movie/^id^", "status": "unverified" },
+        { "domain": "vidcore.io", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "vidcore.org", "id_system": "tmdb", "url": "https://vidcore.org/embed/movie/^id^", "status": "unverified" },
+        { "domain": "vidflix.club", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "player.vidgold.net", "id_system": "tmdb", "url": "https://player.vidgold.net/embed/movie/^id^", "status": "unverified" },
+        { "domain": "vidgold.net", "id_system": "tmdb", "url": "https://player.vidgold.net/embed/movie/^id^", "status": "unverified" },
+        { "domain": "vidnest.fun", "id_system": "tmdb", "url": "https://vidnest.fun/movie/^id^", "status": "unverified" },
+        { "domain": "embed.vidrift.net", "id_system": "tmdb", "url": "https://embed.vidrift.net/embed/movie/^id^", "status": "unverified" },
+        { "domain": "vidrock.net", "id_system": "unverified", "url": null, "status": "unverified", "notes": "Multi-mirror." },
+        { "domain": "vidzen.fun", "id_system": "tmdb", "url": "https://vidzen.fun/movie/^id^", "status": "unverified" },
+        { "domain": "zoryva.me", "id_system": "tmdb", "url": "https://zoryva.me/embed/movie/^id^", "status": "unverified" },
+        { "domain": "zxcstream.cc", "id_system": "unverified", "url": null, "status": "unverified", "notes": "Multi-mirror." },
+        { "domain": "vidapi.ru", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Mirror of vidapi.xyz." },
+        { "domain": "player.vidplus.to", "id_system": "tmdb", "url": "https://player.vidplus.to/embed/movie/^id^", "status": "unverified", "notes": "Custom colors, poster, title, dub toggle, WatchParty." },
+        { "domain": "vidsrc.pm", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Core embed chain entry." },
+        { "domain": "2embed.skin", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Core embed chain entry." },
+        { "domain": "autoembed.co", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Extras tier entry." },
+        { "domain": "moviesapi.to", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Extras tier entry." },
+        { "domain": "smashystream", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Extras tier entry." },
+        { "domain": "frembed", "id_system": "tmdb", "url": null, "status": "unverified", "notes": "Extras tier entry." },
+        { "domain": "vidspeed.sbs", "id_system": "tmdb", "url": "https://vidspeed.sbs/embed/movie/^id^/", "status": "unverified", "notes": "Embed player + download links." },
+        { "domain": "vid-src.top", "id_system": "tmdb_or_imdb", "url": "https://vid-src.top/embed/movie/^id^", "status": "unverified" },
+        { "domain": "flaxmovies.xyz", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "movy.sx", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "cinejoy.pk", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "flystream.net", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "vivarium.st", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "atlantic.bz", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "vyla.cc", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "castletv", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "hdghartv", "id_system": "imdb", "url": null, "status": "unverified" },
+        { "domain": "netmirror", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "onetouchtv", "id_system": "imdb", "url": null, "status": "unverified" },
+        { "domain": "lordflix", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "bingeapi.st", "id_system": "tmdb_or_imdb", "max_quality": "4K", "url": "https://bingeapi.st/embed/movie/^id^", "status": "unverified", "notes": "Claimed no ads in player." },
+        { "domain": "2embed.stream", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "xpass", "id_system": "unverified", "url": null, "status": "unverified" }
+      ]
+    },
+    "series": {
+      "noads": [
+        { "domain": "player.videasy.net", "tier": 1, "max_quality": "4K", "customization": "high", "id_system": "tmdb", "url": "https://player.videasy.net/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang", "muted", "next_ep"] },
+        { "domain": "vidfast.pro", "tier": 1, "max_quality": "4K", "customization": "high", "id_system": "tmdb", "url": "https://vidfast.pro/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "color", "poster", "sub", "sub_lang", "quality", "next"] },
+        { "domain": "vidsrc-embed.ru", "tier": 1, "max_quality": "4K", "customization": "high", "id_system": "tmdb", "url": "https://vidsrc-embed.ru/embed/tv?tmdb=^id^&season=^s^&episode=^e^", "supported_parameters": ["autoplay", "color", "poster", "sub", "sub_lang", "next"] },
+        { "domain": "player.cinezo.live", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "tmdb", "url": "https://player.cinezo.live/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "poster", "chromecast", "servericon", "setting", "pip", "primarycolor", "secondarycolor", "iconcolor", "font", "fontcolor", "fontsize", "opacity", "logourl", "server"] },
+        { "domain": "anyembed.com", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://anyembed.com/embed/tmdb-tv-^id^-^s^-^e^", "supported_parameters": ["theme", "logo", "provider"] },
+        { "domain": "vidking.net", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://www.vidking.net/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang"] },
+        { "domain": "cinemaos.tech", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://cinemaos.tech/player/^id^/^s^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang", "quality"] },
+        { "domain": "primesrc.me", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://primesrc.me/embed/tv?tmdb=^id^&season=^s^&episode=^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang"] },
+        { "domain": "vaplayer.ru", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://vaplayer.ru/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "color", "poster", "sub", "sub_lang", "quality"] },
+        { "domain": "1embed.cc", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "tmdb", "url": "https://1embed.cc/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang"] },
+        { "domain": "player.vidzee.wtf", "tier": 2, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://player.vidzee.wtf/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "vidsrc.me", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidsrc.me/embed/tv?tmdb=^id^&season=^s^&episode=^e^", "supported_parameters": ["autoplay", "sub"] },
+        { "domain": "vidsrc.to", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidsrc.to/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "sub"] },
+        { "domain": "vidapi.xyz", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidapi.xyz/embed/tv?tmdb=^id^&season=^s^&episode=^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "vidlink.pro", "tier": 2, "max_quality": "1080p", "customization": "low", "id_system": "tmdb", "url": "https://vidlink.pro/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "vidup.to", "tier": 3, "max_quality": "720p", "customization": "low", "id_system": "tmdb", "url": "https://vidup.to/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "poster", "sub"] },
+        { "domain": "anigato.lol", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "tmdb", "url": "https://anigato.lol/embed/series/^id^/^s^/^e^", "supported_parameters": ["next", "accent", "watermark", "t"], "status": "unverified", "notes": "Rolls into next season when next=1." },
+        { "domain": "1337embed.wtf", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "tmdb", "url": "https://1337embed.wtf/embed/series/^id^/^s^/^e^", "supported_parameters": ["next", "accent", "watermark", "t"], "status": "unverified" }
+      ],
+      "ads": [
+        { "domain": "vidfast.pro", "tier": 4, "max_quality": "4K", "customization": "high", "id_system": "tmdb", "url": "https://vidfast.pro/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay", "color", "poster", "sub", "sub_lang", "quality", "next"] },
+        { "domain": "111movies.net", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://111movies.net/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "multiembed.mov", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://multiembed.mov/?video_id=^id^&tmdb=1&s=^s^&e=^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "superembed.stream", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://superembed.stream/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "2embed.cc", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://2embed.cc/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "autoembed.to", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://autoembed.to/tv/tmdb/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "whvx.net", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://whvx.net/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] },
+        { "domain": "warezcdn.link", "tier": 4, "max_quality": "1080p", "customization": "minimal", "id_system": "tmdb", "url": "https://warezcdn.link/embed/tv/^id^/^s^/^e^", "supported_parameters": ["autoplay"] }
+      ],
+      "unverified": [
+        { "domain": "player.vidplus.to", "id_system": "tmdb", "url": "https://player.vidplus.to/embed/tv/^id^/^s^/^e^", "status": "unverified" },
+        { "domain": "vidspeed.sbs", "id_system": "tmdb", "url": "https://vidspeed.sbs/embed/tv/^id^/^s^/^e^/", "status": "unverified" },
+        { "domain": "vid-src.top", "id_system": "tmdb_or_imdb", "url": "https://vid-src.top/embed/tv/^id^/^s^/^e^", "status": "unverified" }
+      ]
+    },
+    "anime": {
+      "noads": [
+        { "domain": "megaplay.buzz", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "mal", "url": "https://megaplay.buzz/stream/mal/^id^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "dub", "quality", "skip_intro"] },
+        { "domain": "animez.to", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "mal", "url": "https://animez.to/embed/mal/^id^/^e^", "supported_parameters": ["autoplay", "color", "poster", "sub", "dub", "quality"] },
+        { "domain": "aniwave.to", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "mal", "url": "https://aniwave.to/embed/mal/^id^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "dub", "quality", "skip"] },
+        { "domain": "player.cinezo.live", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "anilist", "url": "https://player.cinezo.live/embed/anime/^id^/^e^", "supported_parameters": ["autoplay", "poster", "chromecast", "servericon", "setting", "pip", "primarycolor", "secondarycolor", "iconcolor", "font", "fontcolor", "fontsize", "opacity", "logourl", "server", "dub"], "notes": "Uses AniList ID payload natively mapping instead of MAL." },
+        { "domain": "animetv.to", "tier": 2, "max_quality": "1080p", "customization": "medium", "id_system": "mal", "url": "https://animetv.to/embed/mal/^id^/^e^", "supported_parameters": ["autoplay", "poster", "sub", "dub", "quality"] },
+        { "domain": "anigato.lol", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "anilist", "url": "https://anigato.lol/embed/anime/^id^/^e^", "supported_parameters": ["audio", "next", "accent", "watermark", "t"], "status": "unverified", "notes": "Continuous episode numbering; supports postMessage time sync." },
+        { "domain": "1337embed.wtf", "tier": 1, "max_quality": "1080p", "customization": "high", "id_system": "anilist", "url": "https://1337embed.wtf/embed/anime/^id^/^e^", "supported_parameters": ["audio", "next", "accent", "watermark", "t"], "status": "unverified" }
+      ],
+      "ads": [
+        { "domain": "player.videasy.net", "tier": 4, "max_quality": "4K", "customization": "high", "id_system": "anilist_or_tmdb", "url": "https://player.videasy.net/anime/^id^/^e^", "supported_parameters": ["autoplay", "theme", "poster", "sub", "sub_lang", "muted"] },
+        { "domain": "animepahe.com", "tier": 4, "max_quality": "720p", "customization": "low", "id_system": "mal", "url": "https://animepahe.com/embed/^id^/^e^", "supported_parameters": ["autoplay", "sub"] },
+        { "domain": "animefreak.tv", "tier": 5, "max_quality": "720p", "customization": "none", "id_system": "mal", "url": "https://animefreak.tv/embed/^id^/^e^", "supported_parameters": [] }
+      ],
+      "unverified": [
+        { "domain": "zokoanime.video", "id_system": "unverified", "url": null, "status": "unverified", "notes": "Sub, Dub, Multi Audio." },
+        { "domain": "anisrc.ru", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "embed.animetvplus.site", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "vidhawk.buzz", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "player.vidplus.to", "id_system": "anilist", "url": "https://player.vidplus.to/embed/anime/^id^/^e^", "status": "unverified" },
+        { "domain": "miruro", "id_system": "unverified", "url": null, "status": "unverified", "notes": "raw/sub/dub." },
+        { "domain": "anidream", "id_system": "anilist", "url": null, "status": "unverified" },
+        { "domain": "weebcentral", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "animepahe.pw", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "aniyan.to", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "reanime.cz", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "miruro.to", "id_system": "unverified", "url": null, "status": "unverified" },
+        { "domain": "anipm.pk", "id_system": "unverified", "url": null, "status": "unverified" }
+      ]
+    },
+    "manga": {
+      "noads": [
+        { "domain": "anigato.lol", "tier": 1, "max_quality": "n/a", "customization": "high", "id_system": "anilist", "url": "https://anigato.lol/embed/manga/^id^", "supported_parameters": ["accent", "watermark"], "status": "unverified", "notes": "Scrollable reader; optional chapter token." },
+        { "domain": "1337embed.wtf", "tier": 1, "max_quality": "n/a", "customization": "high", "id_system": "anilist", "url": "https://1337embed.wtf/embed/manga/^id^", "supported_parameters": ["accent", "watermark"], "status": "unverified" }
+      ],
+      "ads": [],
+      "unverified": []
+    },
+    "platforms_and_aggregators": {
+      "unverified": [
+        { "name": "Reelix", "type": "streaming_site", "status": "unverified", "notes": "Playback via vidcore; reported zero ads." },
+        { "name": "KFlix", "type": "streaming_site", "status": "unverified" },
+        { "name": "Nexa", "type": "streaming_ddl", "status": "unverified" },
+        { "name": "Screenopps", "type": "streaming_site", "status": "unverified" },
+        { "name": "FrameXTV", "type": "streaming_embed", "status": "unverified", "notes": "Reported ad-free." },
+        { "domain": "movysx", "type": "provider", "status": "unverified" },
+        { "domain": "moviebox", "type": "provider", "status": "unverified" },
+        { "domain": "pengu", "type": "provider", "status": "unverified" },
+        { "domain": "cinecat", "type": "provider", "status": "unverified" },
+        { "domain": "cinejoy", "type": "provider", "status": "unverified" },
+        { "domain": "cno", "type": "provider", "status": "unverified" },
+        { "domain": "vidora", "type": "provider", "status": "unverified" },
+        { "domain": "vumeto", "type": "provider", "status": "unverified" },
+        { "domain": "bingr", "type": "provider", "status": "unverified" },
+        { "domain": "famelack", "type": "provider", "status": "unverified" },
+        { "domain": "a11", "type": "provider", "status": "unverified" },
+        { "domain": "vyla", "type": "provider", "status": "unverified" },
+        { "domain": "atsu", "type": "provider", "status": "unverified" },
+        { "domain": "way2movies", "type": "provider", "status": "unverified" },
+        { "name": "tmdb-embed-providers", "type": "registry_helper", "status": "unverified" },
+        { "name": "aetherly-embed-guard", "type": "proxy_guard", "status": "unverified" },
+        { "name": "aetherly-stream-proxy", "type": "proxy", "status": "unverified" }
+      ]
+    }
+  }
+}
+```[cite: 2, 3, 4]
